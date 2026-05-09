@@ -1,0 +1,35 @@
+﻿@model OnlineBankingMvcFilters.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h2>Login</h2>
+
+<div class="alert alert-info">
+    <strong>Customer Login:</strong><br />
+    Username: customer <br />
+    Password: password <br /><br />
+
+    <strong>Admin Login:</strong><br />
+    Username: admin <br />
+    Password: admin123
+</div>
+
+<form asp-action="Login" method="post">
+    <div class="mb-3">
+        <label>Username</label>
+        <input asp-for="Username" class="form-control" />
+        <span asp-validation-for="Username" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+        <input asp-for="Password" type="password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <button type="submit" class="btn btn-success">Login</button>
+</form>

@@ -1,0 +1,41 @@
+﻿@model List<OnlineBankingMvcFilters.Models.BankTransaction>
+
+@{
+    ViewData["Title"] = "Transactions";
+}
+
+<h2>Transaction History</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Transaction Id</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var transaction in Model)
+        {
+            <tr>
+                <td>@transaction.TransactionId</td>
+                <td>@transaction.TransactionType</td>
+                <td>₹@transaction.Amount</td>
+                <td>@transaction.TransactionDate</td>
+                <td>@transaction.Description</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary" asp-action="Dashboard">Back</a>

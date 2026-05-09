@@ -1,0 +1,30 @@
+﻿@model List<OnlineBankingMvcFilters.Models.BankAccount>
+
+@{
+    ViewData["Title"] = "My Accounts";
+}
+
+<h2>My Accounts</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Account Number</th>
+            <th>Account Type</th>
+            <th>Balance</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var account in Model)
+        {
+            <tr>
+                <td>@account.AccountNumber</td>
+                <td>@account.AccountType</td>
+                <td>₹@account.Balance</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary" asp-action="Dashboard">Back</a>

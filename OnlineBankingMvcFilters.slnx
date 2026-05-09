@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OnlineBankingMvcFilters.Tests/OnlineBankingMvcFilters.Tests.csproj" />
+  <Project Path="OnlineBankingMvcFilters/OnlineBankingMvcFilters.csproj" />
+</Solution>

@@ -1,0 +1,34 @@
+﻿@model List<OnlineBankingMvcFilters.Models.UserInfo>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Admin Dashboard</h2>
+
+<p>Only Admin users can access this page.</p>
+
+<a class="btn btn-primary mb-3" asp-controller="Admin" asp-action="AllAccounts">
+    View All Accounts
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>User Id</th>
+            <th>Username</th>
+            <th>Role</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.UserId</td>
+                <td>@user.Username</td>
+                <td>@user.Role</td>
+            </tr>
+        }
+    </tbody>
+</table>
